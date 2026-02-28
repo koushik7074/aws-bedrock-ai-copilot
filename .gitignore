@@ -1,0 +1,26 @@
+# environment
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+venv
+# testing
+.pytest_cache/
+
+# ide
+.vscode/
+.idea/
+
+# os
+.DS_Store
+Thumbs.db
+*.pem
+
+#test file
+test_bedrock.py

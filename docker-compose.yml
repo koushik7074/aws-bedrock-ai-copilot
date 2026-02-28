@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  fastapi:
+    build: .
+    container_name: bedrock-fastapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - C:\Users\DELL\.aws:/root/.aws:ro
+
+  streamlit:
+    build: .
+    container_name: bedrock-streamlit
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - API_URL=http://fastapi:8000
+    volumes:
+      - C:\Users\DELL\.aws:/root/.aws:ro
+    command: streamlit run streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    depends_on:
+      - fastapi

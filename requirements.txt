@@ -1,0 +1,9 @@
+boto3
+fastapi
+uvicorn
+pydantic
+python-dotenv
+streamlit
+pypdf2
+python-multipart
+requests
